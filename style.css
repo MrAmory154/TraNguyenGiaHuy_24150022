@@ -1,9 +1,48 @@
 :root {
-    --bg: #0F172A;
-    --accent: #5EEAD4;
-    --glass: rgba(255, 255, 255, 0.05);
+    --bg-color: #0F172A;
+    --text-primary: #F3F4F6;
+    --accent-cyan: #5EEAD4;
+    --accent-moonlight: #FDE68A;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(94, 234, 212, 0.3);
 }
-body { background: var(--bg); color: white; font-family: 'Montserrat', sans-serif; margin: 0; }
-h1 { font-family: 'Cinzel', serif; font-size: 3rem; text-shadow: 0 0 20px var(--accent); }
-.avatar-frame img { width: 250px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 0 30px var(--accent); }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0; overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Cinzel', serif; }
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+/* Hiệu ứng ảnh chính */
+.main-avatar {
+    width: 100%; border-radius: 15px;
+    box-shadow: 0 0 30px var(--accent-cyan);
+    transition: transform 0.5s;
+}
+.main-avatar:hover { transform: scale(1.05); }
+
+/* Hiệu ứng vũ khí rơi */
+.weapon-container { height: 100px; position: relative; margin: 20px 0; }
+.spear { width: 4px; height: 100px; background: #fff; margin: auto; box-shadow: 0 0 15px var(--accent-cyan); }
+.red-cloth { width: 20px; height: 10px; background: red; position: absolute; top: 20px; right: -16px; }
+
+/* Responsive Grid */
+.layout-2-col, .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; padding: 50px 10%;
+}
+
+.project-img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+
 #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; }
